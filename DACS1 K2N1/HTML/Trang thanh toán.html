@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đặt hàng Shopee - Mô phỏng</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    .header {
+      background-color: #f58220;
+      padding: 0;
+    }
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+      min-height: 200px;
+      position: relative;
+    }
+    .header-logo {
+      flex: 0 0 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 190px;
+      margin-left: 10px;
+    }
+    .header-logo img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      background: none;
+    }
+    .header-title {
+      flex: 1;
+      text-align: center;
+    }
+    .header-title h1 {
+      font-size: 64px;
+      font-weight: bold;
+      margin: 0;
+      letter-spacing: 2px;
+      color: #111;
+    }
+    .header-info {
+      position: absolute;
+      right: 30px;
+      top: 25px;
+      text-align: right;
+      font-size: 14px;
+      color: #111;
+      line-height: 1.5;
+    }
+    .header-info a {
+      color: #111;
+      text-decoration: underline;
+      font-size: 13px;
+    }
+    .header-info .phone {
+      color: #d0011b;
+      font-size: 15px;
+      font-weight: bold;
+      margin-left: 2px;
+    }
+    .header-info .delivery {
+      color: #222;
+      font-size: 13px;
+    }
+    @media (max-width: 800px) {
+      .header-bar { flex-direction: column; min-height: unset; }
+      .header-logo { margin: 0 auto; }
+      .header-title h1 { font-size: 36px; }
+      .header-info { position: static; text-align: center; margin-top: 10px; }
+    }
+    /* ...rest of your styles... */
+    .container {
+      max-width: 900px;
+      background: #fff;
+      margin: auto;
+      border: 1px solid #ddd;
+      padding: 20px;
+    }
+    h2 {
+      color: #d0011b;
+    }
+    .section {
+      border-top: 1px solid #eee;
+      padding: 15px 0;
+    }
+    .product {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .product img {
+      width: 60px;
+    }
+    .info {
+      flex: 1;
+    }
+    .info p {
+      margin: 4px 0;
+    }
+    .price {
+      text-align: right;
+    }
+    .summary {
+      text-align: right;
+      font-weight: bold;
+      font-size: 18px;
+      color: #d0011b;
+    }
+    .btn {
+      text-align: right;
+    }
+    .btn button {
+      background: #ee4d2d;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn button:hover {
+      background: #d9381e;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="header-bar">
+      <div class="header-logo">
+        <img src="Ảnh/Logo.png" alt="Logo TK Food">
+      </div>
+      <div class="header-title">
+        <h1>TRUNG KIÊN FOOD</h1>
+      </div>
+      <div class="header-info">
+        <span class="phone">📞 0705555177</span><br>
+        <span class="delivery">Giao hàng tận nơi</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Địa Chỉ Nhận Hàng</h2>
+    <p><strong>Nguyễn Đức Trung Kiên</strong> (+84) 705555177</p>
+    <p>Thôn La Bông, Xã Hòa Tiến, Huyện Hòa Vang, Đà Nẵng</p>
+
+    <div class="section">
+      <h3>Sản phẩm</h3>
+      <div id="cartProducts"></div>
+    </div>
+
+    <div class="section">
+      <p><strong>Phí vận chuyển:</strong> <span id="shippingFee">₫37.300</span></p>
+      <p><strong>Tổng cộng:</strong> <span class="summary" id="totalPrice" style="color:#d0011b;">₫52.300</span></p>
+
+      <!-- Dòng ghi chú -->
+      <div style="margin-top: 14px;">
+        <label for="note" style="display:block;margin-bottom:6px;font-weight:bold;">Ghi chú cho cửa hàng:</label>
+        <input type="text" id="note" name="note" placeholder="Nhập ghi chú (ví dụ: giao giờ trưa, không lấy ớt...)" style="width: 350px; max-width: 100%; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 14px; font-size:15px;">
+      </div>
+
+      <!-- Dòng voucher -->
+      <div style="margin-bottom: 14px;">
+        <label for="voucher" style="font-weight:bold;">Voucher giảm giá:</label>
+        <select id="voucher" name="voucher" style="width: 220px; max-width: 100%; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; font-size:15px;">
+          <option value="">-- Chọn voucher --</option>
+          <option value="10">Giảm 10%</option>
+          <option value="20">Giảm 20%</option>
+          <option value="freeship">Miễn phí vận chuyển</option>
+        </select>
+      </div>
+
+      <p><strong>Phí vận chuyển:</strong> <span id="shippingFee">₫37.300</span></p>
+      <p><strong>Tổng cộng:</strong> <span class="summary" id="totalPrice" style="color:#d0011b;">₫52.300</span></p>
+    </div>
+
+    <div class="section">
+      <p><strong>Phương thức thanh toán:</strong> Thanh toán khi nhận hàng</p>
+    </div>
+
+    <div class="btn">
+      <button id="orderBtn" style="background:#ee4d2d;">Đặt hàng</button>
+    </div>
+    <!-- QR modal -->
+    <div id="qrModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:1000;align-items:center;justify-content:center;">
+      <div style="background:#fff;padding:32px 24px 24px 24px;border-radius:10px;box-shadow:0 2px 16px #0002;text-align:center;position:relative;">
+        <span id="closeModal" style="position:absolute;top:8px;right:16px;font-size:24px;cursor:pointer;">&times;</span>
+        <h3>Quét mã QR để thanh toán</h3>
+        <img src="https://img.vietqr.io/image/970422-123456789-compact2.jpg" alt="QR Thanh toán" style="width:220px;height:220px;margin:16px 0;">
+        <p style="margin:0;">Vui lòng sử dụng app ngân hàng hoặc ví điện tử để quét mã.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Giá sản phẩm và phí ship
+    const unitPrice = 15000;
+    const shippingFee = 37300;
+
+    // Lấy các phần tử
+    const minusBtn = document.getElementById('minusBtn');
+    const plusBtn = document.getElementById('plusBtn');
+    const quantityInput = document.getElementById('quantity');
+    const productPrice = document.getElementById('productPrice');
+    const totalPrice = document.getElementById('totalPrice');
+
+    function formatVND(n) {
+      return n.toLocaleString('vi-VN');
+    }
+
+    function updatePrice() {
+      let qty = parseInt(quantityInput.value, 10);
+      if (isNaN(qty) || qty < 0) qty = 0;
+      productPrice.textContent = formatVND(unitPrice * qty);
+      const total = unitPrice * qty + shippingFee;
+      totalPrice.textContent = '₫' + formatVND(total);
+    }
+
+    plusBtn.onclick = function() {
+      let qty = parseInt(quantityInput.value, 10);
+      quantityInput.value = qty + 1;
+      updatePrice();
+    };
+    minusBtn.onclick = function() {
+      let qty = parseInt(quantityInput.value, 10);
+      if (qty > 0) quantityInput.value = qty - 1;
+      updatePrice();
+    };
+
+    updatePrice();
+
+    // QR modal logic
+    const orderBtn = document.getElementById('orderBtn');
+    const qrModal = document.getElementById('qrModal');
+    const closeModal = document.getElementById('closeModal');
+    orderBtn.onclick = function() {
+      qrModal.style.display = 'flex';
+    };
+    closeModal.onclick = function() {
+      qrModal.style.display = 'none';
+    };
+    // Đóng modal khi click ra ngoài
+    qrModal.onclick = function(e) {
+      if (e.target === qrModal) qrModal.style.display = 'none';
+    };
+
+    // Khi người dùng bấm "Thêm vào giỏ" cho một sản phẩm
+function addToCart(product) {
+  // Lấy giỏ hàng hiện tại từ localStorage (nếu có)
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  // Kiểm tra sản phẩm đã có trong giỏ chưa
+  const idx = cart.findIndex(item => item.id === product.id);
+  if (idx > -1) {
+    cart[idx].quantity += 1;
+  } else {
+    cart.push({...product, quantity: 1});
+  }
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const cartProducts = document.getElementById('cartProducts');
+  if (cart.length === 0) {
+    cartProducts.innerHTML = '<p>Chưa có sản phẩm nào trong giỏ hàng.</p>';
+    return;
+  }
+  cartProducts.innerHTML = cart.map((item, idx) => `
+    <div class="product" data-idx="${idx}">
+      <img src="${item.img}" alt="${item.name}" style="border:1.5px solid #222;width:70px;height:70px;margin-right:16px;object-fit:cover;">
+      <div class="info" style="min-width:180px;">
+        <div style="font-size: 22px; font-weight: bold; letter-spacing: 2px; margin-bottom: 2px;">${item.name}</div>
+        <p>Loại: ${item.type}</p>
+        <div style="display: flex; align-items: center; margin-top: 8px;">
+          <button class="minusBtn" style="width:28px;height:28px;font-size:18px;background:#ffb84d;border:1px solid #aaa;">-</button>
+          <input class="quantity" type="text" value="${item.quantity}" style="width:30px;text-align:center;border:1px solid #aaa;margin:0 4px;" readonly>
+          <button class="plusBtn" style="width:28px;height:28px;font-size:18px;background:#ffb84d;border:1px solid #aaa;">+</button>
+        </div>
+      </div>
+      <div class="price" style="font-size:18px;min-width:90px;text-align:right;">
+        <span class="productPrice">${formatVND(item.price * item.quantity)}</span> đ
+      </div>
+    </div>
+  `).join('');
+  updateTotal();
+  addCartEvents();
+}
+
+function addCartEvents() {
+  document.querySelectorAll('.minusBtn').forEach((btn, idx) => {
+    btn.onclick = function() {
+      updateQuantity(idx, -1);
+    };
+  });
+  document.querySelectorAll('.plusBtn').forEach((btn, idx) => {
+    btn.onclick = function() {
+      updateQuantity(idx, 1);
+    };
+  });
+}
+
+function updateQuantity(idx, delta) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  if (!cart[idx]) return;
+  cart[idx].quantity += delta;
+  if (cart[idx].quantity < 1) cart[idx].quantity = 1;
+  localStorage.setItem('cart', JSON.stringify(cart));
+  renderCart();
+}
+
+function updateTotal() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  let ship = 37300;
+  let voucher = document.getElementById('voucher').value;
+  if (voucher === '10') subtotal *= 0.9;
+  if (voucher === '20') subtotal *= 0.8;
+  if (voucher === 'freeship') ship = 0;
+  document.getElementById('shippingFee').textContent = '₫' + formatVND(ship);
+  document.getElementById('totalPrice').textContent = '₫' + formatVND(Math.round(subtotal + ship));
+}
+
+document.getElementById('voucher').onchange = updateTotal;
+
+// Khi trang tải xong, render giỏ hàng
+renderCart();
+  </script>
+
+<footer style="background-color: #f7931e; color: white; font-family: Arial, sans-serif; padding: 40px 0 10px;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between;">
+    <!-- CỘT 1: LOGO -->
+    <div style="flex: 1 1 300px; padding: 20px;">
+      <img src="ảnh/Logo.png" alt="Logo" style="width: 300px; height: 300px; object-fit: contain; margin-bottom: 10px;">
+    </div>
+    <!-- CỘT 2: THÔNG TIN CÔNG TY -->
+    <div style="flex: 1 1 350px; padding: 20px;">
+      <p><strong>CÔNG TY TNHH TK FOOD VIỆT NAM</strong></p>
+      <p>Địa chỉ: Hòa Tiến, huyện Hòa Vang, thành phố Đà Nẵng</p>
+      <p>Mã số thuế: 0123456789</p>
+      <p>Ngày cấp: 05/05/2005 – Cục Thuế TP. Đà Nẵng</p>
+      <p>📧 Hộp thư góp ý: trungkienfood@gmail.com</p>
+    </div>
+    <!-- CỘT 3: LIÊN KẾT & MẠNG XÃ HỘI -->
+    <div style="flex: 1 1 250px; padding: 20px;">
+      <p><strong>KẾT NỐI VỚI CHÚNG TÔI</strong></p>
+      <p>Email: trungkienfood@gmail.com</p>
+      <p>Facebook: fb.com/tkfood</p>
+      <p><strong>TẢI ỨNG DỤNG:</strong></p>
+      <img src="ảnh/CH-Play.jpg" alt="Google Play" style="width: 120px; margin-top: 10px;">
+      <img src="ảnh/App-Store.jpg" alt="App Store" style="width: 120px; margin-top: 10px;">
+    </div>
+  </div>
+  <!-- CHÂN CUỐI -->
+  <div style="text-align: center; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.3); margin-top: 20px; padding: 10px;">
+    © 2025 TK FOOD Việt Nam
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trung Kiên Food</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+    }
+
+.header {
+  background-color: #f57c00;
+  padding: 20px 40px;
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  position: relative;
+}
+
+.title {
+  font-size: 36px;
+  font-weight: bold;
+  color: black;
+  text-align: center;
+}
+
+.header-right {
+  text-align: right;
+  font-size: 14px;
+  color: black;
+}
+
+.logo {
+      display: flex;
+      align-items: center;
+    }
+
+.logo img {
+      height: 250px;
+      width: 250px;
+    }
+
+.title {
+      font-size: 36px;
+      font-weight: bold;
+      color: black;
+    }
+
+.header-right {
+      text-align: right;
+      font-size: 14px;
+      color: black;
+    }
+
+.contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 50px;
+      justify-content: center;
+      gap: 40px;
+    }
+
+.contact-info, .contact-form {
+      background-color: white;
+      padding: 50px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+h2 {
+      color: #0066cc;
+    }
+
+.contact-info p, .contact-info a {
+      margin: 5px 0;
+    }
+
+.contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+.contact-form button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+.contact-form button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <img src="ảnh/Logo.png" alt="TK Food Logo">
+    </div>
+    <div class="title"><p style="font-size: 80px;">TRUNG KIÊN FOOD</p></div>
+    <div class="header-right">
+      <div>📞 0705555177<br>Giao hàng tận nơi</div>
+    </div>
+  </div>
+
+  <div class="contact-container">
+    <div class="contact-info">
+      <h2>📌 LIÊN HỆ VỚI CHÚNG TÔI</h2>
+      <p><strong>🏢 Văn phòng chính</strong></p>
+      <p>📍 Địa chỉ: Tổ 9, thôn La Bông, xã Hòa Tiến, huyện Hòa Vang, thành phó Đà Nẵng</p>
+      <p>📞 Điện thoại: <strong>0705555177</strong></p>
+      <p>☎️ Tổng đài: 1900-8826</p>
+      <p>📧 Email: <a href="mailto:trungkienfood@gmail.com">trungkienfood@gmail.com</a></p>
+      <p>⏰ Giờ làm việc: 7h30 - 17h30 (T2 -T7)</p>
+    </div>
+
+    <div class="contact-form">
+      <h2>📩 Gửi tin nhắn</h2>
+      <form>
+        <input type="text" placeholder="Họ và tên *" required>
+        <input type="email" placeholder="Email *" required>
+        <textarea rows="5" placeholder="Nội dung *" required></textarea>
+        <button type="submit">Gửi liên hệ</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

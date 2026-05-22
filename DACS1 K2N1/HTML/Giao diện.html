@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trung Kiên Food</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      background-color: #f58220;
+      padding: 0 20px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      position: relative;
+      flex-wrap: wrap;
+    }
+    .logo img {
+      height: 250px;
+      width: 250px;
+    }
+    .title {
+      flex: 1;
+      text-align: center;
+      font-size: 36px;
+      font-weight: bold;
+      color: #000;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+    .user-info {
+      position: absolute;
+      top: 5px;
+      right: 8px;
+      text-align: right;
+      font-size: 13px;
+    }
+    .contact-info {
+      position: absolute;
+      right: 10px;
+      top: 40px;
+      color: #c82323;
+      font-size: 14px;
+      text-align: right;
+      line-height: 1.5;
+    }
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 0 10px 0;
+      background: #fff;
+      position: relative;
+    }
+    .search-bar input[type="text"] {
+      padding: 7px 15px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      width: 180px;
+      outline: none;
+      background: #fafafa;
+    }
+    .search-bar .filter-input {
+      width: 120px;
+      font-size: 15px;
+      background: #fafafa;
+    }
+    .search-bar .search-btn {
+      padding: 7px 22px;
+      background: #c82323;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      margin-left: 5px;
+      transition: background 0.3s;
+    }
+    .search-bar .search-btn:hover {
+      background: #a81d1d;
+    }
+    .navbar {
+      background-color: #f58220;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 8px 0;
+      gap: 5px;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .menu-content {
+      display: none;
+      background-color: #cc6600;
+      color: white;
+      padding: 10px 15px;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .menu-column {
+      min-width: 120px;
+      max-width: 170px;
+    }
+    .menu-column h3 {
+      margin-top: 0;
+      font-size: 16px;
+      text-decoration: none !important; /* Xóa gạch chân dưới tiêu đề */
+      border-bottom: none !important;   /* Đảm bảo không có gạch chân */
+    }
+    .menu-column h3 a {
+      text-decoration: none !important;
+      color: #222 !important;
+      border-bottom: none !important;
+    }
+    .menu-column h3 a:visited,
+    .menu-column h3 a:active,
+    .menu-column h3 a:hover {
+      text-decoration: none !important;
+      color: #222 !important;
+      border-bottom: none !important;
+    }
+    .menu-column ul {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    #slider-container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+      overflow: hidden;
+      border-radius: 12px;
+      position: relative;
+    }
+
+    #slider {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    #slider img {
+      flex-shrink: 0;
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 0;
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .header-top {
+        flex-direction: column;
+        align-items: center;
+      }
+      .header-right {
+        position: static;
+        text-align: center;
+        margin-top: 10px;
+      }
+      .search-bar {
+        flex-direction: column;
+      }
+      .title {
+        font-size: 20px;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+      .menu-column {
+        width: 100%;
+      }
+      .logo img {
+        width: 70px;
+        height: 70px;
+      }
+    }
+    .no-underline, .no-underline:visited, .no-underline:active, .no-underline:hover {
+      text-decoration: none !important;
+      color: #222 !important;
+    }
+    .news-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 12px 0 6px;
+      color: #222;
+      text-decoration: none;
+      display: block;
+    }
+    .news-title:hover {
+      color: #c82323;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">
+        <img src="Ảnh/Logo.png" alt="Logo TK Food">
+      </div>
+      <div class="title"><p style="font-size: 80px;">TRUNG KIÊN FOOD</p>
+      </div>
+      <div class="user-info">
+        Việt Nam-English | <a href="Đăng ký.html">Đăng ký</a>/<a href="Đăng nhập.html">Đăng nhập</a>
+      </div>
+      <div header>  
+        <br />
+        📞 0705555177
+        <br />
+        Giao hàng tận nơi
+      </div>
+    </div>
+  </div>
+
+  <!-- Search bar -->
+  <div class="search-bar">
+    <input class="search-input" type="text" placeholder="Tìm kiếm...">
+    <button class="search-btn">Tìm kiếm</button>
+  </div>
+
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="#">Trang chủ</a>
+    <a id="menuButton">Thực đơn &#9660;</a>
+    <a href="#">Dịch vụ</a>
+    <a href="#">Khuyến mãi</a>
+    <a href="Liên hệ.html">Liên hệ</a>
+    <a href="https://www.facebook.com/trungkien8826">Tư vấn</a>
+    <a href="#">Thông tin &#9432;</a>
+  </div>
+
+  <!-- Nội dung thực đơn -->
+  <div id="menuContent" class="menu-content">
+    <div class="menu-column">
+      <h3><a href="Món chính.html">Món chính</a></h3>
+      <ul>
+        <li>Cơm</li>
+        <li>Bún/Mỳ</li>
+        <li>Bánh mì</li>
+        <li>Bánh canh</li>
+        <li>Hủ tiếu</li>
+        <li>Phở</li>
+        <li>Các món chay</li>
+      </ul>
+    </div>
+    <div class="menu-column">
+      <h3><a href="Món ăn kèm.html">Món ăn kèm</a></h3>
+      <ul>
+        <li>Món ăn kèm theo combo</li>
+        <li>Đồ chay ăn kèm</li>
+        <li>Món ăn kèm chiên/nướng</li>
+        <li>Món kèm nhẹ – không dầu mỡ</li>
+      </ul>
+    </div>
+    <div class="menu-column">
+      <h3><a href="Món ăn vặt.html">Món ăn vặt</a></h3>
+      <ul>
+        <li>Đồ chiên</li>
+        <li>Bánh tráng</li>
+        <li>Đồ nướng</li>
+        <li>Combo ăn vặt</li>
+      </ul>
+    </div>
+    <div class="menu-column">
+      <h3><a href="Thức uống">Thức uống</a></h3>
+      <ul>
+        <li>Trà sữa</li>
+        <li>Trà trái cây</li>
+        <li>Nước ngọt</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const menu = document.getElementById("menuContent");
+    const button = document.getElementById("menuButton");
+
+    button.addEventListener("click", function (e) {
+      e.stopPropagation();
+      menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!menu.contains(e.target) && e.target !== button) {
+        menu.style.display = "none";
+      }
+    });
+  </script>
+  
+  <!-- Hôm nay có gì -->
+  <p style="font-size: 30px;"><b>▶ HÔM NAY CÓ GÌ MỚI</b></p>
+
+<div style="text-align: center; margin-bottom: 50px;">
+  <a href="Trang đặt hàng.html" style="
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: #c82323;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s;">
+    Đặt món
+  </a>
+</div>
+
+  <div id="slider-container">
+    <div class="nav-button left-button" onclick="moveSlide(-1)"></div>
+    <div class="nav-button right-button" onclick="moveSlide(1)"></div>
+  
+    <div id="slider">
+      <img src="Ảnh/món chay.jpg" alt="Ảnh 1">
+      <img src="Ảnh/sale đồ ăn vặt.jpg" alt="Ảnh 2">
+      <img src="Ảnh/sale cơm gà.jpg" alt="Ảnh 3">
+      <img src="Ảnh/sale mì quảng ếch.jpg" alt="Ảnh 4">
+      <img src="Ảnh/sale trà sữa.jpg" alt="Ảnh 5">
+    </div>
+  </div>
+
+  <script>
+    const slider = document.getElementById('slider');
+    const sliderContainer = document.getElementById('slider-container');
+    const totalImages = slider.children.length;
+    let currentIndex = 0;
+
+    function updateSlide() {
+      const containerWidth = sliderContainer.offsetWidth;
+      slider.style.transform = `translateX(-${currentIndex * containerWidth}px)`;
+    }
+
+    function moveSlide(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = totalImages - 1;
+      if (currentIndex >= totalImages) currentIndex = 0;
+      updateSlide();
+    }
+
+    // Đặt lại chiều rộng cho slider và ảnh khi resize
+    function resizeSlider() {
+      const containerWidth = sliderContainer.offsetWidth;
+      Array.from(slider.children).forEach(img => {
+        img.style.width = containerWidth + 'px';
+        img.style.height = '350px';
+        img.style.objectFit = 'cover';
+      });
+      updateSlide();
+    }
+
+    window.addEventListener('resize', resizeSlider);
+    window.addEventListener('DOMContentLoaded', resizeSlider);
+
+    // Tự động chuyển slide
+    setInterval(() => {
+      moveSlide(1);
+    }, 4000);
+  </script>
+
+  <!-- Khối chứa 3 tin -->
+<div style="display: flex; gap: 30px; justify-content: center; padding: 40px;">
+  <!-- Tin 1 -->
+  <div style="width: 300px;">
+    <a class="no-underline" href="Cửa hàng thứ 200.html">
+      <img src="ảnh/cửa hàng thứ 200.jpg" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px;">
+      <span class="news-title">TRUNG KIÊN FOOD ĐẠT MỐC 200 CỬA HÀNG</span>
+      <p style="font-size: 14px; text-align: justify; color: #222;">Sự kiện khai trương cửa hàng thứ 200 là cột mốc quan trọng...</p>
+    </a>
+  </div>
+
+  <!-- Tin 2 -->
+  <div style="width: 300px;">
+    <a class="no-underline" href="Cửa hàng thứ 150.html">
+      <img src="ảnh/cửa hàng thứ 150.jpg" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px;">
+      <span class="news-title">TRUNG KIÊN FOOD ĐẠT MỐC 150 CỬA HÀNG</span>
+      <p style="font-size: 14px; text-align: justify; color: #222;">TRUNG KIÊN FOOD chính thức khai trương cửa hàng thứ 150...</p>
+    </a>
+  </div>
+
+  <!-- Tin 3 -->
+  <div style="width: 300px;">
+    <a class="no-underline" href="Cửa hàng thứ 100.html">
+      <img src="ảnh/cửa hàng thứ 100.jpg" style="width: 100%; height: 180px; object-fit: cover; border-radius: 10px;">
+      <span class="news-title">TRUNG KIÊN FOOD ĐẠT MỐC 100 CỬA HÀNG</span>
+      <p style="font-size: 14px; text-align: justify; color: #222;">Sự kiện khai trương cửa hàng thứ 100 là dấu ấn sau gần 10 năm...</p>
+    </a>
+  </div>
+</div>
+  </a>
+</div><!-- Xem thêm -->
+<div style="text-align: center; margin-bottom: 50px;">
+  <a href="xem-them.html" style="
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: #c82323;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s;">
+    Xem thêm
+  </a>
+</div>
+
+<footer style="background-color: #f7931e; color: white; font-family: Arial, sans-serif; padding: 40px 0 10px;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between;">
+    <!-- CỘT 1: LOGO -->
+    <div style="flex: 1 1 300px; padding: 20px;">
+      <img src="Ảnh/Logo.png" alt="Logo" style="width: 300px; height: 300px; object-fit: contain; margin-bottom: 10px;">
+    </div>
+    <!-- CỘT 2: THÔNG TIN CÔNG TY -->
+    <div style="flex: 1 1 350px; padding: 20px;">
+      <p><strong>CÔNG TY TNHH TK FOOD VIỆT NAM</strong></p>
+      <p>Địa chỉ: Hòa Tiến, huyện Hòa Vang, thành phố Đà Nẵng</p>
+      <p>Mã số thuế: 0123456789</p>
+      <p>Ngày cấp: 05/05/2005 – Cục Thuế TP. Đà Nẵng</p>
+      <p>📧 Hộp thư góp ý: trungkienfood@gmail.com</p>
+    </div>
+    <!-- CỘT 3: LIÊN KẾT & MẠNG XÃ HỘI -->
+    <div style="flex: 1 1 250px; padding: 20px;">
+      <p><strong>KẾT NỐI VỚI CHÚNG TÔI</strong></p>
+      <p>Email: trungkienfood@gmail.com</p>
+      <p>Facebook: fb.com/tkfood</p>
+      <p><strong>TẢI ỨNG DỤNG:</strong></p>
+      <img src="ảnh/CH-Play.jpg" alt="Google Play" style="width: 120px; margin-top: 10px;">
+      <img src="ảnh/App-Store.jpg" alt="App Store" style="width: 120px; margin-top: 10px;">
+    </div>
+  </div>
+  <!-- CHÂN CUỐI -->
+  <div style="text-align: center; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.3); margin-top: 20px; padding: 10px;">
+    © 2025 TK FOOD Việt Nam
+  </div>
+</footer>
+  
+
+</body>
+</html>

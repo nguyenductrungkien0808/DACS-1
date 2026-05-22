@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng Ký - TK FOOD</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff7f0;
+      margin: 0;
+    }
+
+    .container {
+      width: 400px;
+      height: 520px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #f5811f;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #f5811f;
+      color: white;
+      border: none;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #d76800;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Đăng Ký TK FOOD</h2>
+  <form action="dangky.php" method="post">
+    <label for="fullname">Họ và tên</label>
+    <input type="text" id="fullname" name="fullname" required>
+
+    <label for="username">Tên đăng nhập</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Mật khẩu</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="confirm_password">Nhập lại mật khẩu</label>
+    <input type="password" id="confirm_password" name="confirm_password" required>
+
+    <button type="submit">Đăng Ký</button>
+  </form>
+  <a href="Đăng nhập.html">Bạn đã có tài khoản</a>
+</div>
+
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  // Lấy dữ liệu từ form
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm_password").value;
+
+  if(password !== confirm) {
+    alert("Mật khẩu nhập lại không khớp!");
+    return;
+  }
+
+  // Lưu vào localStorage
+  localStorage.setItem("tkfood_username", username);
+  localStorage.setItem("tkfood_password", password);
+
+  alert("Đăng ký thành công! Bạn sẽ được chuyển sang trang đăng nhập.");
+  window.location.href = "Đăng nhập.html";
+});
+</script>
+
+</body>
+</html>
